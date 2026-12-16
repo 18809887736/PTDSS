@@ -22,7 +22,7 @@ rect{stroke-width:1}
 <g class='teal'><rect x='400' y='50' width='122' height='54' rx='4'/><text class='h' x='461' y='68'>vxe-table</text><text class='s' x='461' y='88'>聚合汇总大表</text></g>
 <g class='coral'><rect x='530' y='50' width='122' height='54' rx='4'/><text class='h' x='591' y='68'>买五卖五盘口</text><text class='s' x='591' y='88'>无现成组件</text></g>
 <text class='h' x='70' y='144'>业务后台</text><text class='s' x='70' y='164'>Spring Boot</text>
-<g class='teal'><rect x='140' y='126' width='122' height='54' rx='4'/><text class='h' x='201' y='144'>ruoyi-vue-pro</text><text class='s' x='201' y='164'>权限 日志 底座</text></g>
+<g class='teal'><rect x='140' y='126' width='122' height='54' rx='4'/><text class='h' x='201' y='144'>JeecgBoot</text><text class='s' x='201' y='164'>权限 日志 底座</text></g>
 <g class='teal'><rect x='270' y='126' width='122' height='54' rx='4'/><text class='h' x='331' y='144'>Flowable</text><text class='s' x='331' y='164'>申报审批流</text></g>
 <g class='coral'><rect x='400' y='126' width='122' height='54' rx='4'/><text class='h' x='461' y='144'>申报与合约</text><text class='s' x='461' y='164'>省份规则配置</text></g>
 <g class='coral'><rect x='530' y='126' width='122' height='54' rx='4'/><text class='h' x='591' y='144'>结算与复盘</text><text class='s' x='591' y='164'>计费口径逻辑</text></g>
