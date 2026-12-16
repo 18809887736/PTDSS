@@ -16,12 +16,12 @@ rect{stroke-width:1}
 <g class='teal'><rect x='140' y='14' width='14' height='14' rx='3'/></g><text class='s l' x='160' y='21'>直接复用开源</text>
 <g class='coral'><rect x='260' y='14' width='14' height='14' rx='3'/></g><text class='s l' x='280' y='21'>需自研（副标题为参考项目）</text>
 <text class='s l' x='480' y='21'>箭头：下层支撑上层</text>
-<text class='h' x='70' y='68'>前端展示</text><text class='s' x='70' y='88'>Vue3 / React</text>
+<text class='h' x='70' y='68'>前端展示</text><text class='s' x='70' y='88'>Vue 3</text>
 <g class='teal'><rect x='140' y='50' width='122' height='54' rx='4'/><text class='h' x='201' y='68'>ECharts</text><text class='s' x='201' y='88'>KLineChart K 线</text></g>
 <g class='teal'><rect x='270' y='50' width='122' height='54' rx='4'/><text class='h' x='331' y='68'>S2 · Univer</text><text class='s' x='331' y='88'>多维聚合 填报</text></g>
 <g class='teal'><rect x='400' y='50' width='122' height='54' rx='4'/><text class='h' x='461' y='68'>AntV L7</text><text class='s' x='461' y='88'>网架 + FullCalendar</text></g>
 <g class='coral'><rect x='530' y='50' width='122' height='54' rx='4'/><text class='h' x='591' y='68'>买五卖五盘口</text><text class='s' x='591' y='88'>参考 exchange-core</text></g>
-<text class='h' x='70' y='144'>业务后台</text><text class='s' x='70' y='164'>Java 或 Python</text>
+<text class='h' x='70' y='144'>业务后台</text><text class='s' x='70' y='164'>Spring Boot</text>
 <g class='teal'><rect x='140' y='126' width='122' height='54' rx='4'/><text class='h' x='201' y='144'>Jeecg / 芋道</text><text class='s' x='201' y='164'>底座二选一</text></g>
 <g class='teal'><rect x='270' y='126' width='122' height='54' rx='4'/><text class='h' x='331' y='144'>Flowable</text><text class='s' x='331' y='164'>Temporal 定时申报</text></g>
 <g class='coral'><rect x='400' y='126' width='122' height='54' rx='4'/><text class='h' x='461' y='144'>申报与合约</text><text class='s' x='461' y='164'>参考 vnpy 模板</text></g>

@@ -8,7 +8,7 @@
 
 | 项目 | 第一版 | 第二版 |
 |---|---|---|
-| 技术栈范围 | 限定 Vue3 + Ant Design Vue、Spring Boot 2.7、MySQL 8 | **不限技术栈与版本**：Java / Python / Go / TypeScript（Vue、React）/ Rust / Julia / C# 等均纳入 |
+| 技术栈范围 | 限定 Vue3 + Ant Design Vue、Spring Boot 2.7、MySQL 8 | **业务后台限定 Spring Boot、前端展示限定 Vue 3，均不限版本**；算法服务、数据采集等其余层不限语言（Python / Java / TypeScript / Rust / Julia 等均纳入） |
 | 检索方式 | 关键词搜索 | 关键词 + GitHub topic（electricity-market、energy-trading、power-market、electricity-price-forecasting、energy-markets、power-systems-analysis、energy-system-modelling、renewable-energy-forecasting） |
 | 新增重点 | — | 国内现货电价预测工具、量化交易与撮合引擎、电力报价与回测库、ETRM、多维分析表、交易日历、地理可视化、填报表格、更多 OCR / 采集 / 编排 / 时序库 |
 
@@ -22,7 +22,7 @@
    - **电价预测**有了国内起点：[ronaldowzy/price_forecast](https://github.com/ronaldowzy/price_forecast)（山东 15 分钟实时电价，含采集、训练、预测、回测、Excel 报告）。
    - **滚动撮合、报价、复盘**可参考 vnpy、exchange-core、nexa-bidkit、nexa-backtest，第一版中这部分基本只能自研。
    - **交易日历、网架热力图、多维聚合表、填报页**有更合适的组件：FullCalendar、AntV L7、AntV S2 / VTable、Univer。
-4. 后台底座不再受 Spring Boot 2.7 限制，**JeecgBoot 主线（Spring Boot 4.1 / JDK 17 / 原生 Ant Design Vue）与 ruoyi-vue-pro `master-jdk17` / `master-jdk25` 均可选**，见第 4 节。
+4. 技术栈定为 **业务后台 Spring Boot + 前端展示 Vue 3**（均不限版本）。后台底座不再受 Spring Boot 2.7 限制，**JeecgBoot 主线（Spring Boot 4.1 / JDK 17 / 原生 Ant Design Vue）与 ruoyi-vue-pro `master-jdk17` / `master-jdk25` 均可选**，见第 4 节。算法服务仍用 Python（FastAPI），由 Spring Boot 通过 REST 调用。
 
 ## 2. 图解
 
@@ -48,9 +48,9 @@
 | 4 交易申报 | 18 省内现货申报、19 省间现货申报、20 集中竞价申报、21 滚动撮合申报、22 挂牌交易申报 | KLineChart、★exchange-core（撮合 / 盘口参考）、★nexa-bidkit（报价曲线结构参考）、Flowable / ★warm-flow、xxl-job / ★Temporal（定时申报） | 买五卖五盘口、各省申报格式、申报对接 |
 | 5 出清跟踪 | 23 中长期交易出清、24 省内现货出清、25 省间现货出清 | ECharts、vxe-table、★VTable | 出清数据口径 |
 | 6 结算复盘 | 26 对标分析、27 结算单管理、28 结算单分类汇总、29 中长期策略复盘、30 省间现货复盘、31 省内现货复盘、32 预测功率调整复盘、35 电费结算单填报、36 结算科目数据维护 | pdfplumber、Camelot、★tabula-java、★docling、PaddleOCR / ★RapidOCR、Apache POI、★Univer（事件 35）、★AntV S2（聚合维度拖拽）、★nexa-backtest、★DuckDB（聚合计算） | 结算单模板解析、偏差回收 / 考核 / 滚动盈亏计费逻辑 |
-| 平台基础 | 40 用户管理、41 角色管理 | JeecgBoot / ruoyi-vue-pro / ★gin-vue-admin / ★fastapi-best-architecture | — |
+| 平台基础 | 40 用户管理、41 角色管理 | JeecgBoot / ruoyi-vue-pro（二选一）、★RuoYi-Vue-Plus | — |
 
-## 4. 后台底座（不限版本）
+## 4. 后台底座（Spring Boot + Vue 3，不限版本）
 
 ### 4.1 Java 底座分支核查（2026-12-16，读取各分支 pom.xml）
 
@@ -67,20 +67,16 @@
 - ruoyi-vue-pro 三条主线每月同步发布；前端 [yudaocode/yudao-ui-admin-vben](https://github.com/yudaocode/yudao-ui-admin-vben)（939，MIT，vben5 + Ant Design Vue）或 [yudao-ui-admin-vue3](https://github.com/yudaocode/yudao-ui-admin-vue3)（4.0k，MIT，Element Plus）。
 - 两者代码无关、基础设施各成一套，只能二选一作底座。
 
-### 4.2 其他技术栈底座
+### 4.2 其他 Spring Boot / Vue 3 底座与组件
 
-| 技术栈 | 项目 | Star / 协议 | 说明 |
+| 层 | 项目 | Star / 协议 | 说明 |
 |---|---|---|---|
-| Java | [dromara/RuoYi-Vue-Plus](https://github.com/dromara/RuoYi-Vue-Plus) | 2.9k MIT | 多租户，集成 Sa-Token、WarmFlow |
-| Go | [flipped-aurora/gin-vue-admin](https://github.com/flipped-aurora/gin-vue-admin) | 25.2k Apache-2.0 | Gin + Vue3 |
-| Go | [go-admin-team/go-admin](https://github.com/go-admin-team/go-admin) | 12.9k MIT | Gin + Vue |
-| Python | [fastapi-practices/fastapi-best-architecture](https://github.com/fastapi-practices/fastapi-best-architecture) | 2.6k MIT | 与算法服务统一语言 |
-| Python | [insistence/RuoYi-FastAPI](https://github.com/insistence/RuoYi-FastAPI) | 1.6k MIT | 若依 FastAPI 版，含代码生成 |
-| Python | [huge-dream/django-vue3-admin](https://github.com/huge-dream/django-vue3-admin) | 817 Apache-2.0 | Django + Vue3 |
-| C# | [abpframework/abp](https://github.com/abpframework/abp) | 14.5k LGPL-3.0 | .NET 企业框架 |
+| Spring Boot | [dromara/RuoYi-Vue-Plus](https://github.com/dromara/RuoYi-Vue-Plus) | 2.9k MIT | 多租户，集成 Sa-Token、WarmFlow，可作第三选择 |
+| Spring Boot | [dromara/Sa-Token](https://github.com/dromara/Sa-Token) | 19.1k Apache-2.0 | 认证鉴权（JWT、单点登录） |
+| Spring Boot | [baomidou/mybatis-plus](https://github.com/baomidou/mybatis-plus) | 17.5k Apache-2.0 | ORM（需求指定） |
+| Spring Boot | [alibaba/nacos](https://github.com/alibaba/nacos) | 33.6k Apache-2.0 | 注册与配置中心（如采用 Spring Cloud 微服务） |
 | 前端（Vue3） | [vbenjs/vue-vben-admin](https://github.com/vbenjs/vue-vben-admin)、[soybeanjs/soybean-admin](https://github.com/soybeanjs/soybean-admin)、[pure-admin/vue-pure-admin](https://github.com/pure-admin/vue-pure-admin) | 33.9k / 15.4k / 20.8k，均 MIT | |
-| 前端（React） | [ant-design/ant-design-pro](https://github.com/ant-design/ant-design-pro)、[refinedev/refine](https://github.com/refinedev/refine) | 39.0k / 36.1k，均 MIT | |
-| 低代码 | [appsmithorg/appsmith](https://github.com/appsmithorg/appsmith)、[nocobase/nocobase](https://github.com/nocobase/nocobase) | 41.4k Apache-2.0 / 25.3k 协议需核实 | 适合配置、维护类页面 |
+| Vue 3 前端 | [yudaocode/yudao-ui-admin-vben](https://github.com/yudaocode/yudao-ui-admin-vben)、[yudaocode/yudao-ui-admin-vue3](https://github.com/yudaocode/yudao-ui-admin-vue3) | 939 / 4.0k，均 MIT | ruoyi-vue-pro 配套前端（Ant Design Vue / Element Plus） |
 | 审批流 | [flowable/flowable-engine](https://github.com/flowable/flowable-engine)、[dromara/warm-flow](https://github.com/dromara/warm-flow) | 9.7k / 648，均 Apache-2.0 | 超阈值申报审批 |
 
 ### 4.3 选型建议
@@ -89,7 +85,7 @@
 |---|---|
 | 前端原生 Ant Design Vue、配置类页面多、想用低代码提效 | JeecgBoot `main` |
 | 业务逻辑复杂（申报、复盘计费）、BPM 规范、MIT 协议 | ruoyi-vue-pro `master-jdk17` + yudao-ui-admin-vben |
-| 后端与算法统一用 Python，团队偏数据 / 算法 | fastapi-best-architecture，算法服务同进程或同仓库 |
+| 前端组件库偏好 Element Plus | ruoyi-vue-pro + yudao-ui-admin-vue3 |
 
 若甲方坚持 Spring Boot 2.7，则只有 ruoyi-vue-pro `master` 仍在维护（JeecgBoot `springboot2` 已停更约一年）。
 
@@ -106,10 +102,12 @@
 | 多维交叉分析表（聚合维度拖拽，事件 14、28–32） | ★[antvis/S2](https://github.com/antvis/S2)、★[VisActor/VTable](https://github.com/VisActor/VTable) | 1.7k / 3.7k MIT |
 | 类 Excel 填报（事件 35、36） | ★[dream-num/univer](https://github.com/dream-num/univer) | 32.7k Apache-2.0 |
 | 交易日历（事件 7） | ★[fullcalendar/fullcalendar](https://github.com/fullcalendar/fullcalendar) | 20.8k MIT |
-| 网架图、热力图（事件 12、37） | ★[antvis/L7](https://github.com/antvis/L7)、★[maplibre/maplibre-gl-js](https://github.com/maplibre/maplibre-gl-js)、[Leaflet](https://github.com/Leaflet/Leaflet)、[OpenLayers](https://github.com/openlayers/openlayers)、[deck.gl](https://github.com/visgl/deck.gl)、★[kepler.gl](https://github.com/keplergl/kepler.gl) | 4.1k MIT / 12.3k 协议需核实 / 46.1k BSD-2 / 12.7k BSD-2 / 14.9k MIT / 12.1k MIT |
+| 网架图、热力图（事件 12、37） | ★[antvis/L7](https://github.com/antvis/L7)、★[maplibre/maplibre-gl-js](https://github.com/maplibre/maplibre-gl-js)、[Leaflet](https://github.com/Leaflet/Leaflet)、[OpenLayers](https://github.com/openlayers/openlayers)、[deck.gl](https://github.com/visgl/deck.gl) | 4.1k MIT / 12.3k 协议需核实 / 46.1k BSD-2 / 12.7k BSD-2 / 14.9k MIT |
 | 拓扑 / 关系图 | [antvis/X6](https://github.com/antvis/X6)、★[antvis/G6](https://github.com/antvis/G6) | 6.8k / 12.4k MIT |
 
 注意：买五卖五盘口需自研；网架地图须用合规底图（如天地图，带审图号）。
+
+Vue 3 接入：ECharts 用 vue-echarts，S2 用 `@antv/s2-vue`，VTable 用 `@visactor/vue-vtable`，FullCalendar 用 `@fullcalendar/vue3`；其余为框架无关的 JS 库，可在 Vue 3 组件中直接封装。
 
 ### 5.2 数据采集、集成与调度
 
@@ -248,6 +246,7 @@
 | 协议限制（GPL / AGPL） | kernc/backtesting.py、mementum/backtrader（且 2024 年后基本停更）、freqtrade、opendatalab/PDF-Extract-Kit、OpenEMS、open-meteo |
 | 无协议 | oemof-solph、pypsa-eur、PriceFM、多数国内小项目 |
 | 已归档 / 停止维护 | camunda-bpm-platform（Camunda 7）、salesforce/Merlion、alibaba/easyexcel、JeecgBoot-vue3 独立仓库 |
+| 与 Spring Boot + Vue 3 技术栈不符 | gin-vue-admin、go-admin（Go）；fastapi-best-architecture、RuoYi-FastAPI、django-vue3-admin（Python 后台）；abp（C#）；ant-design-pro、refine、kepler.gl（React）；appsmith、nocobase（独立低代码平台）；OpenPTS（Go + Next.js） |
 
 ## 7. 风险与注意事项
 
