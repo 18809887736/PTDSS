@@ -1,0 +1,19 @@
+# PTDSS 前端开发镜像：node + pnpm，源码由 compose 挂载到 /app，支持热更新
+# 以 node 用户（uid 1000，与 WSL 用户一致）运行，避免宿主机文件属主变成 root
+
+ARG NODE_VERSION=22
+FROM node:${NODE_VERSION}-alpine
+ARG PNPM_VERSION=11.16.0
+ARG NPM_REGISTRY=https://registry.npmmirror.com
+ARG APK_MIRROR=mirrors.aliyun.com
+# 构建容器不走宿主机代理，Alpine 官方源（node 镜像中为 cdn.alpinelinux.org）在国内直连很慢，统一改写为镜像源
+RUN sed -i -E "s#^https?://[^/]+(/alpine)?/#https://${APK_MIRROR}/alpine/#" /etc/apk/repositories \
+ && apk add --no-cache git \
+ && npm config set registry "$NPM_REGISTRY" \
+ && npm install -g "pnpm@${PNPM_VERSION}" \
+ && mkdir -p /pnpm/store \
+ && chown -R node:node /pnpm
+USER node
+RUN pnpm config set registry "$NPM_REGISTRY" \
+ && pnpm config set store-dir /pnpm/store
+WORKDIR /app

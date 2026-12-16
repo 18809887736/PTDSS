@@ -6,3 +6,7 @@ application-local.yml
 
 # Portainer 管理员密码
 .admin-password
+
+# 底座源码仓库（单独维护，不纳入 PTDSS）
+/backend/
+/frontend/

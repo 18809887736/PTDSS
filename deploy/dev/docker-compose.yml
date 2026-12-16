@@ -23,10 +23,60 @@ services:
       timeout: 3s
       retries: 5
 
+  # 前端（Vue 3）构建 + Nginx，按需启动：docker compose --profile frontend up -d --build frontend
+  frontend:
+    profiles: ["frontend"]
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      additional_contexts:
+        src: ${FRONTEND_SRC:-../../frontend}
+      args:
+        NODE_VERSION: ${NODE_VERSION:-22}
+        PNPM_VERSION: ${PNPM_VERSION:-11.16.0}
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmmirror.com}
+        APK_MIRROR: ${APK_MIRROR:-mirrors.aliyun.com}
+        BUILD_CMD: ${FRONTEND_BUILD_CMD:-pnpm build}
+        DIST_DIR: ${FRONTEND_DIST_DIR:-dist}
+    image: ptdss-frontend:dev
+    container_name: ptdss-frontend
+    restart: unless-stopped
+    environment:
+      API_PREFIX: ${FRONTEND_API_PREFIX:-/admin-api}
+      BACKEND_UPSTREAM: ${BACKEND_UPSTREAM:-http://host.docker.internal:48080}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-8088}:80"
+
+  # 前端开发（热更新），按需启动：docker compose --profile dev up frontend-dev
+  frontend-dev:
+    profiles: ["dev"]
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+      args:
+        NODE_VERSION: ${NODE_VERSION:-22}
+        PNPM_VERSION: ${PNPM_VERSION:-11.16.0}
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmmirror.com}
+        APK_MIRROR: ${APK_MIRROR:-mirrors.aliyun.com}
+    image: ptdss-frontend-dev:dev
+    container_name: ptdss-frontend-dev
+    user: "1000:1000"
+    working_dir: /app
+    command: ["sh", "-c", "pnpm install && ${FRONTEND_DEV_CMD:-pnpm dev --host 0.0.0.0 --port 5666}"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:${FRONTEND_DEV_PORT:-5666}:${FRONTEND_DEV_PORT:-5666}"
+    volumes:
+      - ${FRONTEND_SRC:-../../frontend}:/app
+      - frontend-pnpm-store:/pnpm/store
+
   # 以下服务在代码就绪后再加入：
   # backend:  Spring Boot（ruoyi-vue-pro / JeecgBoot），端口 48080 或 8080
-  # frontend: Vue 3（vben）构建产物 + Nginx
   # algo:     Python FastAPI 算法服务（price_forecast / LightGBM 等）
 
 volumes:
   redis-data:
+  frontend-pnpm-store:
