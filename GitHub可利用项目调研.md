@@ -10,6 +10,8 @@ GitHub 上**没有可直接拿来用的、面向国内发电侧的电力交易�
 
 可行路线：**开源后台框架做底座 + 成熟组件解决图表 / OCR / 预测 / 优化 + 自研业务规则与交易算法。**
 
+底座选型：**ruoyi-vue-pro `master` 分支（Spring Boot 2.7.18 / JDK 8）+ yudao-ui-admin-vben（vben5 + Ant Design Vue）**，依据见第 5 节。
+
 ## 2. 需求硬约束（来自设计约束与信息安全需求表）
 
 - 前端：Vue.js 3.x + TypeScript + Ant Design Vue
@@ -46,7 +48,7 @@ GitHub 上**没有可直接拿来用的、面向国内发电侧的电力交易�
 | 4 交易申报 | 18 省内现货申报、19 省间现货申报、20 集中竞价申报、21 滚动撮合申报、22 挂牌交易申报 | KLineChart、Flowable、xxl-job | 买五卖五盘口、各省申报规则、定时申报 |
 | 5 出清跟踪 | 23 中长期交易出清、24 省内现货出清、25 省间现货出清 | ECharts、vxe-table | 出清数据口径 |
 | 6 结算复盘 | 26 对标分析、27 结算单管理、28 结算单分类汇总、29 中长期策略复盘、30 省间现货复盘、31 省内现货复盘、32 预测功率调整复盘、35 电费结算单填报、36 结算科目数据维护 | pdfplumber、Camelot、PaddleOCR、Apache POI | 结算单模板解析、偏差回收 / 考核 / 滚动盈亏计费逻辑 |
-| 平台基础 | 40 用户管理、41 角色管理 | JeecgBoot / ruoyi-vue-pro、Flowable | — |
+| 平台基础 | 40 用户管理、41 角色管理 | ruoyi-vue-pro（`master`）+ yudao-ui-admin-vben、Flowable | — |
 
 > 归类说明：配置类事件（33–34、37–39）为全流程提供基础参数，归入数据采集与治理；对标分析（26）归入结算复盘。如内部划分不同可调整。
 
@@ -56,8 +58,9 @@ GitHub 上**没有可直接拿来用的、面向国内发电侧的电力交易�
 
 | 项目 | Star | 协议 | 适配说明 |
 |---|---|---|---|
-| [jeecgboot/JeecgBoot](https://github.com/jeecgboot/JeecgBoot) | 48.8k | Apache-2.0 | 最贴近：Vue3 + Ant Design Vue + Spring Boot + MyBatis-Plus，自带数据权限、多租户、报表。新版已升级 Spring Boot 3，需确认是否有符合 2.7 约束的分支 |
-| [YunaiV/ruoyi-vue-pro](https://github.com/YunaiV/ruoyi-vue-pro)（芋道） | 41.0k | MIT | RBAC、数据权限、Flowable 审批流、操作日志齐全，有 vben（Ant Design Vue）版前端；JDK8 / Spring Boot 2.7 分支待核实 |
+| **[YunaiV/ruoyi-vue-pro](https://github.com/YunaiV/ruoyi-vue-pro)（芋道）** | 41.0k | MIT | **推荐底座**：RBAC、数据权限、Flowable 审批流、操作日志齐全；`master` 分支即 Spring Boot 2.7.18，按月发布 |
+| [yudaocode/yudao-ui-admin-vben](https://github.com/yudaocode/yudao-ui-admin-vben) | 939 | MIT | ruoyi-vue-pro 配套前端，vben5 + Vue3 + Ant Design Vue |
+| [jeecgboot/JeecgBoot](https://github.com/jeecgboot/JeecgBoot) | 48.8k | Apache-2.0 | 备选：Vue3 + Ant Design Vue + Spring Boot + MyBatis-Plus，低代码、数据权限、多租户、报表。主线已升到 Spring Boot 4.1；2.7 分支 `springboot2` 停在 3.8.3，2025-11 后未更新 |
 | [yangzongzhuan/RuoYi-Vue3](https://github.com/yangzongzhuan/RuoYi-Vue3) | 6.8k | MIT | 轻量，但前端为 Element Plus，与 Ant Design Vue 要求不符 |
 | [vbenjs/vue-vben-admin](https://github.com/vbenjs/vue-vben-admin) | 33.9k | MIT | 纯前端底座，v5 支持 Ant Design Vue |
 | [flowable/flowable-engine](https://github.com/flowable/flowable-engine) | 9.7k | Apache-2.0 | 超阈值申报需主管审批等审批流 |
@@ -132,14 +135,58 @@ alibaba/easyexcel 已于 2024 年归档，新项目不建议使用。
 
 以上项目 Star 很少，未逐个审查代码质量；无协议项目不能复用代码。
 
-## 5. 风险与注意事项
+## 5. 后台底座选型（二选一）
+
+### 5.1 为什么只能二选一
+
+JeecgBoot 与 ruoyi-vue-pro 在代码上没有关系：ruoyi-vue-pro 是芋道（YunaiV）在若依（RuoYi）基础上全部重写的增强版，JeecgBoot 是 JEECG 团队的独立产品。两者的用户 / 角色 / 菜单 / 字典表结构、认证鉴权、数据权限实现、前端请求封装与路由各成一套，不能合并使用。
+
+做法：选定一个作底座，另一个只作设计参考。Flowable、ECharts、vxe-table 等独立组件与底座无关，两边都能接入。
+
+### 5.2 分支核查（2026-12-16，读取各分支 pom.xml）
+
+**ruoyi-vue-pro**（默认分支 `master`）
+
+| 分支 | Spring Boot | JDK | 最近提交 |
+|---|---|---|---|
+| **`master`** | **2.7.18** | 1.8 | 2026-12-13 |
+| `master-jdk17` | 3.5.16 | 17 | 2026-12-13 |
+| `master-jdk25` | 4.1.2 | 25 | 2026-12-13 |
+| `develop`、`feature/*` | 3.3 – 4.1 | 17 / 21 | 已停止更新 |
+
+- 三条主线每月同步发布，最新 2.7 线标签为 `v2026.11(jdk8/11)`，功能与其他两条线一致。
+- 前端：`yudaocode/yudao-ui-admin-vben` 的 `master` 分支（vben5 + Ant Design Vue，MIT，最近更新 2026-12-04）。
+
+**JeecgBoot**（默认分支 `main`）
+
+| 分支 | Spring Boot | JeecgBoot 版本 | 最近提交 |
+|---|---|---|---|
+| `main` | 4.1.0 | 3.9.6 | 2026-12-02 |
+| **`springboot2`** | **2.7.18** | 3.8.3 | **2025-11-28** |
+| `springboot3-satoken` / `springboot3_sas` | 3.5.5 | 3.9.1 | 2026-03 |
+
+- 2.7 线停在 3.8.3，落后主线多个版本，后续功能和安全修复未合入；历史标签 `v3.8.2last_springboot2`、`v3.7.4` 同为 2.7.18。
+- 2.7 分支的 `java.version` 为 17，运行需 JDK 17。
+- 前端在同仓库 `jeecgboot-vue3/` 目录；独立仓库 `JeecgBoot-vue3` 自 2024 年起未更新。
+
+### 5.3 结论
+
+在 Spring Boot 2.7 约束下，选 **ruoyi-vue-pro `master` + yudao-ui-admin-vben**：
+
+1. 2.7 是其主线之一，持续按月发布；JeecgBoot 的 2.7 分支已停更约一年。
+2. 若甲方同意升级，可平滑切换到 `master-jdk17`（Spring Boot 3.5），代码结构相同，迁移成本低。
+3. PTDSS 核心工作量在申报、结算、复盘计费等手写业务逻辑，低代码帮助有限；ruoyi-vue-pro 的 BPM 审批流、操作日志、数据权限更贴合需求。
+4. 2.7.18 是 Spring Boot 2.x 最后一个开源版本，上游已不再修复漏洞，无论选哪个底座都需与甲方确认安全风险（见第 6 节）。
+
+## 6. 风险与注意事项
 
 1. **Spring Boot 2.7 已于 2023 年 11 月停止开源维护**，与信息安全表“无已知高危 CVE、通过安全扫描”的要求冲突，建议与甲方确认能否升级到 3.x。
 2. **协议**：GPL / AGPL 项目（xxl-job、TDengine、open-meteo）及 NOASSERTION 项目（MinerU、DataX、DataEase）在交付客户前需逐个确认。
 3. **数据采集合规**：爬取交易中心数据须遵守平台规定；涉及 UKey 登录的，建议走官方接口。
 
-## 6. 后续待办
+## 7. 后续待办
 
-- [ ] 拉取 JeecgBoot、ruoyi-vue-pro，确认符合 Spring Boot 2.7 + Ant Design Vue 约束的分支
+- [x] 核查 JeecgBoot、ruoyi-vue-pro 分支，确认符合 Spring Boot 2.7 + Ant Design Vue 约束的分支（见第 5 节）
+- [ ] 克隆 ruoyi-vue-pro `master` + yudao-ui-admin-vben，验证 Docker + MySQL 8 部署
 - [ ] 逐个审查 4.7 国内项目代码，评估可参考程度
 - [ ] 与甲方确认 Spring Boot 版本及开源协议要求

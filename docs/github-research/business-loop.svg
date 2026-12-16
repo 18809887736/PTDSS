@@ -28,5 +28,5 @@ rect{stroke-width:1}
 <line x1='250' y1='270' x2='222' y2='270' stroke='#666' stroke-width='1.5' marker-end='url(#ar)'/>
 <path d='M130 220 L130 188 L520 188 L520 152' fill='none' stroke='#666' stroke-width='1.5' stroke-dasharray='5 4' marker-end='url(#ar)'/>
 <text class='s' x='330' y='176'>模型优化 参数迭代</text>
-<g class='gray'><rect x='40' y='346' width='600' height='40' rx='4'/><text class='h' x='340' y='366'>平台基础：用户与角色权限 事件 40–41 · JeecgBoot</text></g>
+<g class='gray'><rect x='40' y='346' width='600' height='40' rx='4'/><text class='h' x='340' y='366'>平台基础：用户与角色权限 事件 40–41 · ruoyi-vue-pro</text></g>
 </svg>
