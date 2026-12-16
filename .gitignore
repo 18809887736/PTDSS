@@ -1,0 +1,8 @@
+# 本地环境变量与密钥
+.env
+*.env.local
+application-local.yaml
+application-local.yml
+
+# Portainer 管理员密码
+.admin-password

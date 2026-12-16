@@ -1,0 +1,21 @@
+# Portainer CE（宿主机 WSL Ubuntu，Docker Compose）
+# 管理本机全部 Docker 容器；只监听 127.0.0.1，Windows 浏览器访问 https://localhost:<PORTAINER_HTTPS_PORT>
+# WSL 为 mirrored 网络模式，与 Windows 共用端口，端口冲突时在 .env 中修改 PORTAINER_HTTPS_PORT
+# 用法：cd deploy/portainer && docker compose up -d
+# 注意：首次启动后需在 5 分钟内打开页面创建管理员，超时后执行 docker compose restart
+
+name: portainer
+
+services:
+  portainer:
+    image: portainer/portainer-ce:lts
+    container_name: portainer
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PORTAINER_HTTPS_PORT:-9443}:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer-data:/data
+
+volumes:
+  portainer-data:
