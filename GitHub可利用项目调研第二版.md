@@ -28,13 +28,15 @@
 
 ### 2.1 开源组件复用架构图
 
-![开源组件复用架构图](docs/github-research/architecture.svg)
+![开源组件复用架构图（第二版）](docs/github-research/architecture-v2.svg)
 
 ### 2.2 业务流程闭环图
 
-![业务流程闭环图](docs/github-research/business-loop.svg)
+![业务流程闭环图（第二版）](docs/github-research/business-loop-v2.svg)
 
-> 两张图沿用第一版，绿色为可复用开源、橙色为需自研。第二版新增组件见第 3 节对照表；底座选型以第 4 节为准。
+> 第二版图已加入 price_forecast、AntV L7 / S2、FullCalendar、Univer、exchange-core、Temporal、docling、RapidOCR 等组件；绿色为可复用开源，橙色为需自研（副标题为可参考的项目）。底座选型以第 4 节为准。
+>
+> 第一版图（`architecture.svg`、`business-loop.svg`）保留不变，供《GitHub可利用项目调研.md》引用。
 
 ## 3. 业务环节 × 可复用项目对照
 
@@ -262,5 +264,5 @@
 - [ ] 与甲方确认 Spring Boot 版本约束能否放开，据此在 JeecgBoot `main` 与 ruoyi-vue-pro `master-jdk17` 间定底座
 - [ ] 评估 AntV S2 / VTable 对“聚合维度自由拖动”复盘表的支持程度
 - [ ] 评估 exchange-core 用于滚动撮合模拟与买五卖五盘口的可行性
-- [ ] 更新架构图，加入 L7、S2、FullCalendar、exchange-core、price_forecast 等第二版组件
+- [x] 更新架构图与业务闭环图为第二版（`docs/github-research/architecture-v2.svg`、`business-loop-v2.svg`），第一版图保留
 - [ ] 逐个确认拟采用项目的开源协议

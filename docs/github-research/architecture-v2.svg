@@ -1,0 +1,45 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='680' height='412' viewBox='0 0 680 412'>
+<title>电力交易辅助决策系统开源复用架构（第二版，不限技术栈）</title>
+<style>
+svg{font-family:PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif}
+text{text-anchor:middle;dominant-baseline:central;fill:#2b2b2b}
+.h{font-size:14px;font-weight:600}
+.s{font-size:12px;fill:#555}
+.l{text-anchor:start}
+rect{stroke-width:1}
+.teal rect{fill:#E1F5EE;stroke:#0F6E56}.teal text{fill:#085041}
+.coral rect{fill:#FAECE7;stroke:#993C1D}.coral text{fill:#712B13}
+.gray rect{fill:#EFEFEF;stroke:#B3B3B3}
+</style>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='5' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#666'/></marker></defs>
+<rect width='680' height='412' fill='#ffffff'/>
+<g class='teal'><rect x='140' y='14' width='14' height='14' rx='3'/></g><text class='s l' x='160' y='21'>直接复用开源</text>
+<g class='coral'><rect x='260' y='14' width='14' height='14' rx='3'/></g><text class='s l' x='280' y='21'>需自研（副标题为参考项目）</text>
+<text class='s l' x='480' y='21'>箭头：下层支撑上层</text>
+<text class='h' x='70' y='68'>前端展示</text><text class='s' x='70' y='88'>Vue3 / React</text>
+<g class='teal'><rect x='140' y='50' width='122' height='54' rx='4'/><text class='h' x='201' y='68'>ECharts</text><text class='s' x='201' y='88'>KLineChart K 线</text></g>
+<g class='teal'><rect x='270' y='50' width='122' height='54' rx='4'/><text class='h' x='331' y='68'>S2 · Univer</text><text class='s' x='331' y='88'>多维聚合 填报</text></g>
+<g class='teal'><rect x='400' y='50' width='122' height='54' rx='4'/><text class='h' x='461' y='68'>AntV L7</text><text class='s' x='461' y='88'>网架 + FullCalendar</text></g>
+<g class='coral'><rect x='530' y='50' width='122' height='54' rx='4'/><text class='h' x='591' y='68'>买五卖五盘口</text><text class='s' x='591' y='88'>参考 exchange-core</text></g>
+<text class='h' x='70' y='144'>业务后台</text><text class='s' x='70' y='164'>Java 或 Python</text>
+<g class='teal'><rect x='140' y='126' width='122' height='54' rx='4'/><text class='h' x='201' y='144'>Jeecg / 芋道</text><text class='s' x='201' y='164'>底座二选一</text></g>
+<g class='teal'><rect x='270' y='126' width='122' height='54' rx='4'/><text class='h' x='331' y='144'>Flowable</text><text class='s' x='331' y='164'>Temporal 定时申报</text></g>
+<g class='coral'><rect x='400' y='126' width='122' height='54' rx='4'/><text class='h' x='461' y='144'>申报与合约</text><text class='s' x='461' y='164'>参考 vnpy 模板</text></g>
+<g class='coral'><rect x='530' y='126' width='122' height='54' rx='4'/><text class='h' x='591' y='144'>结算与复盘</text><text class='s' x='591' y='164'>计费口径逻辑</text></g>
+<text class='h' x='70' y='220'>算法服务</text><text class='s' x='70' y='240'>Python FastAPI</text>
+<g class='teal'><rect x='140' y='202' width='122' height='54' rx='4'/><text class='h' x='201' y='220'>price_forecast</text><text class='s' x='201' y='240'>国内电价起点</text></g>
+<g class='teal'><rect x='270' y='202' width='122' height='54' rx='4'/><text class='h' x='331' y='220'>LightGBM</text><text class='s' x='331' y='240'>Nixtla 置信度</text></g>
+<g class='teal'><rect x='400' y='202' width='122' height='54' rx='4'/><text class='h' x='461' y='220'>Pyomo + HiGHS</text><text class='s' x='461' y='240'>emhass 储能</text></g>
+<g class='coral'><rect x='530' y='202' width='122' height='54' rx='4'/><text class='h' x='591' y='220'>相似日 报价策略</text><text class='s' x='591' y='240'>参考 nexa-bidkit</text></g>
+<text class='h' x='70' y='296'>数据采集</text><text class='s' x='70' y='316'>爬虫 OCR 调度</text>
+<g class='teal'><rect x='140' y='278' width='122' height='54' rx='4'/><text class='h' x='201' y='296'>Crawlee</text><text class='s' x='201' y='316'>Playwright 动态页</text></g>
+<g class='teal'><rect x='270' y='278' width='122' height='54' rx='4'/><text class='h' x='331' y='296'>docling</text><text class='s' x='331' y='316'>RapidOCR 结算单</text></g>
+<g class='teal'><rect x='400' y='278' width='122' height='54' rx='4'/><text class='h' x='461' y='296'>Airflow</text><text class='s' x='461' y='316'>IoTDB · DuckDB</text></g>
+<g class='coral'><rect x='530' y='278' width='122' height='54' rx='4'/><text class='h' x='591' y='296'>各省解析器</text><text class='s' x='591' y='316'>参考 gridstatus</text></g>
+<text class='h' x='70' y='376'>存储部署</text>
+<g class='gray'><rect x='140' y='354' width='512' height='44' rx='4'/><text class='h' x='396' y='376'>MySQL 8 · 时序库 · Docker · Nginx · JWT</text></g>
+<line x1='70' y1='274' x2='70' y2='252' stroke='#666' stroke-width='1' marker-end='url(#ar)'/>
+<line x1='70' y1='198' x2='70' y2='176' stroke='#666' stroke-width='1' marker-end='url(#ar)'/>
+<line x1='70' y1='122' x2='70' y2='100' stroke='#666' stroke-width='1' marker-end='url(#ar)'/>
+<line x1='70' y1='362' x2='70' y2='330' stroke='#666' stroke-width='1' marker-end='url(#ar)'/>
+</svg>
